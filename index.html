@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smile Pro — Частная стоматология</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Forest green + sand palette — Committed color strategy */
+  --bg:        oklch(98.5% 0.008 145);
+  --surface:   oklch(96.5% 0.013 145);
+  --surface-2: oklch(94%   0.018 145);
+  --green:     oklch(34%   0.088 155);
+  --green-mid: oklch(46%   0.095 152);
+  --green-lt:  oklch(88%   0.04  145);
+  --sand:      oklch(74%   0.10  82);
+  --sand-lt:   oklch(92%   0.04  85);
+  --text:      oklch(17%   0.018 155);
+  --text-2:    oklch(42%   0.022 150);
+  --text-3:    oklch(62%   0.015 145);
+  --border:    oklch(90%   0.016 145);
+  --border-lt: oklch(94%   0.01  145);
+
+  --shadow-sm: 0 1px 3px oklch(17% 0.018 155 / 0.06);
+  --shadow:    0 4px 20px oklch(17% 0.018 155 / 0.08);
+  --shadow-lg: 0 16px 48px oklch(17% 0.018 155 / 0.12);
+
+  --r-sm:  8px;
+  --r:     16px;
+  --r-lg:  24px;
+  --r-xl:  32px;
+
+  --font-display: 'Josefin Sans', system-ui, sans-serif;
+  --font-body:    'Lexend', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out, background 0.18s ease-out;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--bg);
+  box-shadow: 0 2px 12px oklch(34% 0.088 155 / 0.28);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px oklch(34% 0.088 155 / 0.38);
+  background: var(--green-mid);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--green);
+  border: 1.5px solid var(--green);
+}
+.btn-ghost:hover {
+  background: var(--green-lt);
+  transform: translateY(-1px);
+}
+
+.btn-sand {
+  background: var(--sand);
+  color: var(--green);
+  box-shadow: 0 2px 12px oklch(74% 0.10 82 / 0.3);
+}
+.btn-sand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px oklch(74% 0.10 82 / 0.4);
+}
+
+/* ── Section system ── */
+.section { padding: 104px 0; }
+.section-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-bottom: 14px;
+  display: block;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+.section-title.center { text-align: center; }
+.section-sub {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-2);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+.section-sub.center { text-align: center; margin: 0 auto 56px; }
+
+/* ── Reveal animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.08s; }
+.reveal-d2 { transition-delay: 0.16s; }
+.reveal-d3 { transition-delay: 0.24s; }
+.reveal-d4 { transition-delay: 0.32s; }
+.reveal-d5 { transition-delay: 0.40s; }
+.reveal-d6 { transition-delay: 0.48s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ═══════════════════════════════
+   HEADER
+═══════════════════════════════ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: oklch(98.5% 0.008 145 / 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  background: var(--green);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { color: var(--bg); }
+.logo span { color: var(--green); }
+
+.nav {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+.nav a:not(.btn) {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  transition: color 0.15s;
+  position: relative;
+}
+.nav a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--sand);
+  transition: width 0.2s ease-out;
+}
+.nav a:not(.btn):hover { color: var(--text); }
+.nav a:not(.btn):hover::after { width: 100%; }
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    padding: 24px 32px;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .nav.active { display: flex; }
+  .nav .btn { width: 100%; justify-content: center; }
+  .menu-toggle { display: flex; }
+}
+
+/* ═══════════════════════════════
+   HERO
+═══════════════════════════════ */
+.hero {
+  padding: 72px 0 96px;
+  overflow: hidden;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 55%;
+  height: 100%;
+  background: var(--surface);
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  background: var(--green-lt);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+.hero-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sand);
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.5vw, 62px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--green);
+}
+
+.hero-lead {
+  font-size: 17px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 44ch;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.trust-strip {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trust-item-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+}
+.trust-item-label {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.3;
+  max-width: 8ch;
+}
+
+/* Hero image side */
+.hero-visual {
+  position: relative;
+}
+.hero-img-wrap {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+.hero-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-img-wrap:hover img { transform: scale(1.03); }
+
+/* Chat card overlay */
+.chat-float {
+  position: absolute;
+  bottom: -20px;
+  left: -40px;
+  background: var(--bg);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  width: 280px;
+}
+.chat-float-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.chat-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.chat-avatar svg { color: white; }
+.chat-float-header strong {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.chat-float-header small {
+  font-size: 11px;
+  color: var(--text-3);
+  display: block;
+  font-weight: 300;
+}
+
+.chat-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  max-width: 95%;
+}
+.chat-bubble.patient {
+  background: var(--surface-2);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+.chat-bubble.ai {
+  background: var(--green);
+  color: var(--bg);
+  border-bottom-right-radius: 4px;
+  margin-left: auto;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px;
+  background: var(--sand-lt);
+  border-radius: 12px;
+  border-bottom-right-radius: 4px;
+  width: fit-content;
+  margin-left: auto;
+}
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sand);
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .hero::before { display: none; }
+  .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero h1 { font-size: clamp(34px, 7vw, 48px); }
+  .hero-lead { max-width: 100%; }
+  .hero-img-wrap { aspect-ratio: 16 / 9; }
+  .chat-float { left: -8px; width: 260px; }
+}
+@media (max-width: 560px) {
+  .hero { padding: 48px 0 72px; }
+  .chat-float { display: none; }
+  .hero-buttons .btn { font-size: 13px; padding: 12px 20px; width: auto; }
+}
+
+/* ═══════════════════════════════
+   SERVICES
+═══════════════════════════════ */
+.services-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s ease-out,
+              border-color 0.22s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--green-lt);
+  transition: background 0.22s;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--green-lt);
+}
+.service-card:hover::before { background: var(--sand); }
+
+.service-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green);
+  margin-bottom: 20px;
+  transition: background 0.2s;
+}
+.service-card:hover .service-icon { background: var(--green-lt); }
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.service-card p {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.65;
+  flex-grow: 1;
+  margin-bottom: 24px;
+}
+.service-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+.service-price {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: -0.01em;
+}
+.service-price span {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-3);
+  letter-spacing: 0;
+}
+
+.btn-service {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: var(--surface);
+  color: var(--green);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-service:hover {
+  background: var(--green-lt);
+  border-color: var(--green-lt);
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════
+   ADVANTAGES
+═══════════════════════════════ */
+.advantages { background: var(--green); }
+.advantages .section-eyebrow { color: var(--sand); }
+.advantages .section-title { color: var(--bg); }
+.advantages .section-sub { color: oklch(88% 0.04 145); }
+
+.adv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: oklch(40% 0.08 155);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  margin-top: 56px;
+}
+
+.adv-card {
+  background: oklch(36% 0.085 155);
+  padding: 36px 32px;
+  transition: background 0.2s;
+}
+.adv-card:hover { background: oklch(38% 0.09 155); }
+
+.adv-num {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-bottom: 16px;
+  display: block;
+}
+.adv-card h4 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--bg);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.adv-card p {
+  font-size: 14px;
+  color: oklch(80% 0.035 145);
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .adv-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .adv-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════
+   STEPS
+═══════════════════════════════ */
+.steps-wrap { position: relative; }
+
+.steps-line {
+  position: absolute;
+  top: 36px;
+  left: calc(10% + 36px);
+  right: calc(10% + 36px);
+  height: 1px;
+  background: var(--border);
+}
+.steps-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 75%;
+  height: 100%;
+  background: var(--sand);
+}
+
+.steps-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+
+.step-num {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-3);
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.step:nth-child(-n+3) .step-num {
+  border-color: var(--sand);
+  color: var(--green);
+  background: var(--sand-lt);
+}
+
+.step h4 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  letter-spacing: -0.005em;
+}
+.step p {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .steps-line { display: none; }
+  .steps-track {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .step {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num { margin-bottom: 0; flex-shrink: 0; width: 56px; height: 56px; font-size: 18px; }
+  .step-body { flex: 1; }
+}
+
+/* ═══════════════════════════════
+   RECOVERY MODULE
+═══════════════════════════════ */
+.recovery { background: var(--surface); }
+
+.recovery-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-bottom: 56px;
+}
+.recovery-copy .section-sub { margin-bottom: 32px; }
+
+.recovery-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.recovery-stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+}
+.recovery-stat-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.recovery-stat-label {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+
+.recovery-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.recovery-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.recovery-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--green-lt);
+  transition: background 0.2s;
+}
+.recovery-card:hover::after { background: var(--green); }
+
+.rec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: var(--green-lt);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.recovery-card h4 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  letter-spacing: -0.005em;
+}
+.recovery-card p {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .recovery-hero { grid-template-columns: 1fr; gap: 40px; }
+  .recovery-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .recovery-stats { grid-template-columns: 1fr 1fr; }
+}
+
+/* ═══════════════════════════════
+   FORM
+═══════════════════════════════ */
+.form-section { background: var(--bg); }
+
+.form-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.form-copy { padding-top: 12px; }
+.form-copy .section-sub { margin-bottom: 32px; }
+
+.form-promises {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.form-promise {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.form-promise-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--green-lt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--green);
+}
+.form-promise-text {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  padding: 48px 40px;
+}
+
+.form-grid { display: flex; flex-direction: column; gap: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+
+.form-group label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 13px 16px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color 0.18s, box-shadow 0.18s;
+  appearance: none;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text-3); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px oklch(34% 0.088 155 / 0.12);
+}
+.form-group textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23628570' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.form-error { font-size: 12px; color: oklch(52% 0.18 25); display: none; }
+.form-group.invalid input,
+.form-group.invalid select,
+.form-group.invalid textarea {
+  border-color: oklch(52% 0.18 25);
+  box-shadow: 0 0 0 3px oklch(52% 0.18 25 / 0.10);
+}
+.form-group.invalid .form-error { display: block; }
+
+@media (max-width: 900px) {
+  .form-wrap { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 560px) {
+  .form-card { padding: 32px 24px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+.footer {
+  background: var(--green);
+  padding: 48px 0;
+}
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-logo-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-logo-mark svg { color: var(--green); }
+.footer-tagline {
+  font-size: 13px;
+  color: oklch(80% 0.04 145);
+  letter-spacing: 0.02em;
+}
+.footer-copy {
+  font-size: 12px;
+  color: oklch(68% 0.03 145);
+}
+
+/* ═══════════════════════════════
+   TOAST
+═══════════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 100;
+  background: var(--green);
+  color: var(--bg);
+  padding: 16px 22px;
+  border-radius: var(--r);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 32px oklch(34% 0.088 155 / 0.4);
+  transform: translateY(120%);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 360px;
+  line-height: 1.5;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ═══════════════════════════════
+   RESPONSIVE UTILITIES
+═══════════════════════════════ */
+@media (max-width: 768px) {
+  .section { padding: 72px 0; }
+  .container { padding: 0 20px; }
+  .section-sub.center { margin-bottom: 40px; }
+  .services-header { flex-direction: column; align-items: flex-start; margin-bottom: 32px; }
+  .recovery-stats { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+<header class="header" id="header">
+  <div class="container">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C9 2 6 5 6 8c0 2 .5 3.5 1.5 5L9 18c.5 2 1.5 4 3 4s2.5-2 3-4l1.5-5C17.5 11.5 18 10 18 8c0-3-3-6-6-6z"/>
+        </svg>
+      </span>
+      Smile <span>Pro</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#services">Услуги</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#steps">Как работает</a>
+      <a href="#form">Запись</a>
+      <a href="#form" class="btn btn-primary">Записаться</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- Left: Copy -->
+      <div>
+        <div class="hero-kicker reveal">
+          <span class="hero-kicker-dot"></span>
+          Частная стоматология · Алматы
+        </div>
+        <h1 class="reveal reveal-d1">
+          Улыбка, которой <em>вы гордитесь</em>
+        </h1>
+        <p class="hero-lead reveal reveal-d2">
+          Запись онлайн за 30 секунд. AI-ассистент подберёт время, подходящий специалист проведёт осмотр, и вы уйдёте с планом — а не просто обещанием.
+        </p>
+        <div class="hero-buttons reveal reveal-d3">
+          <a href="#form" class="btn btn-primary">Записаться на консультацию</a>
+          <a href="#services" class="btn btn-ghost">Все услуги</a>
+        </div>
+        <div class="trust-strip reveal reveal-d4">
+          <div class="trust-item">
+            <span class="trust-item-num">10+</span>
+            <span class="trust-item-label">лет опыта врачей</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-item-num">3</span>
+            <span class="trust-item-label">узких специалиста</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-item-num">24/7</span>
+            <span class="trust-item-label">AI-поддержка</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Visual -->
+      <div class="hero-visual reveal reveal-d2">
+        <div class="hero-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
+            alt="Светлый современный кабинет стоматологии Smile Pro"
+            loading="eager"
+          >
+        </div>
+        <div class="chat-float">
+          <div class="chat-float-header">
+            <div class="chat-avatar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C9 2 6 5 6 8c0 2 .5 3.5 1.5 5L9 18c.5 2 1.5 4 3 4s2.5-2 3-4l1.5-5C17.5 11.5 18 10 18 8c0-3-3-6-6-6z"/>
+              </svg>
+            </div>
+            <div>
+              <strong>AI-ассистент</strong>
+              <small>Smile Pro · онлайн</small>
+            </div>
+          </div>
+          <div class="chat-bubble patient">Хочу записаться на чистку зубов</div>
+          <div class="chat-bubble ai">Конечно! Подберу удобное время и передам заявку.</div>
+          <div class="typing-indicator">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SERVICES ═══════════════════════════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <span class="section-eyebrow reveal">Услуги клиники</span>
+        <h2 class="section-title reveal reveal-d1">Весь спектр<br>стоматологии</h2>
+      </div>
+      <p class="section-sub reveal reveal-d2" style="max-width:38ch;">От профилактики до сложного протезирования — в одной клинике, без очередей.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-d1">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C9 2 6 5 6 8c0 2 .5 3.5 1.5 5L9 18c.5 2 1.5 4 3 4s2.5-2 3-4l1.5-5C17.5 11.5 18 10 18 8c0-3-3-6-6-6z"/>
+          </svg>
+        </div>
+        <h3>Профессиональная чистка</h3>
+        <p>Ультразвук, AirFlow и полировка. Бережное удаление налёта и камня без повреждения эмали.</p>
+        <div class="service-footer">
+          <div class="service-price">от 18 000 ₸ <span>/ процедура</span></div>
+          <button class="btn-service service-select" data-service="Чистка">Выбрать →</button>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-d2">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <h3>Отбеливание зубов</h3>
+        <p>Холодное лазерное отбеливание Zoom 4. До 8 тонов светлее за один визит, без чувствительности.</p>
+        <div class="service-footer">
+          <div class="service-price">от 65 000 ₸ <span>/ сеанс</span></div>
+          <button class="btn-service service-select" data-service="Отбеливание">Выбрать →</button>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-d3">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+            <circle cx="12" cy="12" r="9"/>
+          </svg>
+        </div>
+        <h3>Имплантация</h3>
+        <p>Импланты премиум-класса с пожизненной гарантией. Компьютерная навигация и мягкая хирургия.</p>
+        <div class="service-footer">
+          <div class="service-price">от 280 000 ₸ <span>/ имплант</span></div>
+          <button class="btn-service service-select" data-service="Имплантация">Выбрать →</button>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-d1">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </div>
+        <h3>Лечение кариеса</h3>
+        <p>Адгезивная реставрация под микроскопом. Современные композиты, идеальный цвет и форма.</p>
+        <div class="service-footer">
+          <div class="service-price">от 25 000 ₸ <span>/ зуб</span></div>
+          <button class="btn-service service-select" data-service="Лечение кариеса">Выбрать →</button>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-d2">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3>Брекеты и элайнеры</h3>
+        <p>3D-планирование улыбки, невидимые элайнеры и эстетические брекет-системы для всех возрастов.</p>
+        <div class="service-footer">
+          <div class="service-price">от 150 000 ₸ <span>/ система</span></div>
+          <button class="btn-service service-select" data-service="Брекеты / элайнеры">Выбрать →</button>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-d3">
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <h3>Консультация стоматолога</h3>
+        <p>Осмотр, диагностика, план лечения и расчёт стоимости. Первичный приём с панорамным снимком.</p>
+        <div class="service-footer">
+          <div class="service-price">от 8 000 ₸ <span>/ приём</span></div>
+          <button class="btn-service service-select" data-service="Консультация">Выбрать →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ ADVANTAGES ═══════════════════════════════ -->
+<section class="section advantages" id="advantages">
+  <div class="container">
+    <span class="section-eyebrow reveal">Почему Smile Pro</span>
+    <h2 class="section-title reveal reveal-d1">Мы объединили опыт<br>и технологии</h2>
+    <p class="section-sub reveal reveal-d2">Забота о пациенте начинается до первого визита и продолжается после.</p>
+
+    <div class="adv-grid">
+      <div class="adv-card reveal reveal-d1">
+        <span class="adv-num">01</span>
+        <h4>3 опытных врача</h4>
+        <p>Терапевт, ортопед и ортодонт с опытом от 10 лет. Каждый — узкий специалист в своей области.</p>
+      </div>
+      <div class="adv-card reveal reveal-d2">
+        <span class="adv-num">02</span>
+        <h4>Без очередей</h4>
+        <p>Запись по времени с точностью до 5 минут. Удобное управление расписанием через личный кабинет.</p>
+      </div>
+      <div class="adv-card reveal reveal-d3">
+        <span class="adv-num">03</span>
+        <h4>Цифровая диагностика</h4>
+        <p>Панорамный и конусно-лучевой 3D-рентген, интраоральный сканер и компьютерное моделирование.</p>
+      </div>
+      <div class="adv-card reveal reveal-d1">
+        <span class="adv-num">04</span>
+        <h4>Напоминания о визите</h4>
+        <p>Автоматические уведомления за день и за час до приёма — не пропустите свой визит.</p>
+      </div>
+      <div class="adv-card reveal reveal-d2">
+        <span class="adv-num">05</span>
+        <h4>AI-ассистент 24/7</h4>
+        <p>Пациент пишет в чат — система мгновенно подбирает время и передаёт заявку в клинику.</p>
+      </div>
+      <div class="adv-card reveal reveal-d3">
+        <span class="adv-num">06</span>
+        <h4>Повторные касания</h4>
+        <p>Если пациент не начал лечение, система мягко напомнит и поможет выбрать удобную дату.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ STEPS ═══════════════════════════════ -->
+<section class="section" id="steps">
+  <div class="container">
+    <span class="section-eyebrow center reveal">Как работает запись</span>
+    <h2 class="section-title center reveal reveal-d1">4 шага от заявки до кресла</h2>
+    <p class="section-sub center reveal reveal-d2">Без звонков и ожидания. Всё происходит автоматически.</p>
+
+    <div class="steps-wrap reveal reveal-d3">
+      <div class="steps-line" aria-hidden="true"></div>
+      <div class="steps-track">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h4>Заявка на сайте</h4><p>Заполняет форму или пишет AI-ассистенту в мессенджере.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h4>AI уточняет детали</h4><p>Система задаёт вопросы и предлагает свободные слоты.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h4>Администратор подтверждает</h4><p>Заявка поступает в CRM, фиксируется и уходит подтверждение.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body"><h4>Пациент приходит</h4><p>За день и час приходят напоминания. В клинике уже ждут.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ RECOVERY ═══════════════════════════════ -->
+<section class="section recovery" id="wow">
+  <div class="container">
+    <div class="recovery-hero">
+      <div class="recovery-copy">
+        <span class="section-eyebrow reveal">AI-модуль</span>
+        <h2 class="section-title reveal reveal-d1">Возврат пациентов<br>на автопилоте</h2>
+        <p class="section-sub reveal reveal-d2">
+          Если пациент не ответил, перенёс визит или не начал лечение — система запускает сценарий возврата автоматически. Клиника не теряет заявки.
+        </p>
+        <a href="#form" class="btn btn-primary reveal reveal-d3">Подключить для клиники</a>
+      </div>
+      <div class="recovery-stats reveal reveal-d2">
+        <div class="recovery-stat">
+          <div class="recovery-stat-num">68%</div>
+          <div class="recovery-stat-label">пациентов возвращаются после первого касания</div>
+        </div>
+        <div class="recovery-stat">
+          <div class="recovery-stat-num">2ч</div>
+          <div class="recovery-stat-label">среднее время до повторного сообщения</div>
+        </div>
+        <div class="recovery-stat">
+          <div class="recovery-stat-num">3×</div>
+          <div class="recovery-stat-label">меньше потерянных заявок с модулем</div>
+        </div>
+        <div class="recovery-stat">
+          <div class="recovery-stat-num">24/7</div>
+          <div class="recovery-stat-label">без участия администратора</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="recovery-cards">
+      <div class="recovery-card reveal reveal-d1">
+        <span class="rec-tag">Не ответил</span>
+        <h4>Повторное сообщение через 2 часа</h4>
+        <p>AI мягко напомнит с альтернативным временем и вопросом — не пропал ли запрос пациента.</p>
+      </div>
+      <div class="recovery-card reveal reveal-d2">
+        <span class="rec-tag">Не пришёл</span>
+        <h4>Предложение перенести запись</h4>
+        <p>Система предложит новые слоты и поможет выбрать удобный день без звонка в клинику.</p>
+      </div>
+      <div class="recovery-card reveal reveal-d3">
+        <span class="rec-tag">Был на консультации</span>
+        <h4>Напоминание о плане лечения</h4>
+        <p>Через 24 часа AI пришлёт сумму плана, сроки и ссылку на запись на следующий этап.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FORM ═══════════════════════════════ -->
+<section class="section form-section" id="form">
+  <div class="container">
+    <div class="form-wrap">
+
+      <div class="form-copy">
+        <span class="section-eyebrow reveal">Запись онлайн</span>
+        <h2 class="section-title reveal reveal-d1">Оставьте заявку — мы свяжемся в течение 15 минут</h2>
+        <p class="section-sub reveal reveal-d2">AI-ассистент подберёт удобное время и специалиста под вашу задачу.</p>
+
+        <div class="form-promises reveal reveal-d3">
+          <div class="form-promise">
+            <div class="form-promise-icon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="form-promise-text">Бесплатная первичная консультация</span>
+          </div>
+          <div class="form-promise">
+            <div class="form-promise-icon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="form-promise-text">Без очередей — запись по времени</span>
+          </div>
+          <div class="form-promise">
+            <div class="form-promise-icon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="form-promise-text">Персональный план лечения с ценами</span>
+          </div>
+          <div class="form-promise">
+            <div class="form-promise-icon">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="form-promise-text">Данные защищены и не передаются третьим лицам</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal reveal-d2">
+        <form id="leadForm" novalidate>
+          <div class="form-grid">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Имя</label>
+                <input type="text" id="name" name="name" placeholder="Ваше имя">
+                <span class="form-error">Введите имя</span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__">
+                <span class="form-error">Введите телефон</span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com">
+                <span class="form-error">Введите корректный email</span>
+              </div>
+              <div class="form-group">
+                <label for="service">Услуга</label>
+                <select id="service" name="service">
+                  <option value="" disabled selected>Выберите услугу</option>
+                  <option value="Чистка">Чистка</option>
+                  <option value="Отбеливание">Отбеливание</option>
+                  <option value="Имплантация">Имплантация</option>
+                  <option value="Лечение кариеса">Лечение кариеса</option>
+                  <option value="Брекеты / элайнеры">Брекеты / элайнеры</option>
+                  <option value="Консультация">Консультация</option>
+                </select>
+                <span class="form-error">Выберите услугу</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="preferredTime">Удобное время</label>
+              <input type="text" id="preferredTime" name="preferredTime" placeholder="Например: утро, вечер, суббота">
+              <span class="form-error">Укажите удобное время</span>
+            </div>
+            <div class="form-group">
+              <label for="comment">Комментарий</label>
+              <textarea id="comment" name="comment" placeholder="Опишите симптомы или пожелания"></textarea>
+              <span class="form-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;font-size:15px;padding:16px;">
+              Отправить заявку
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="footer-logo-mark">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C9 2 6 5 6 8c0 2 .5 3.5 1.5 5L9 18c.5 2 1.5 4 3 4s2.5-2 3-4l1.5-5C17.5 11.5 18 10 18 8c0-3-3-6-6-6z"/>
+          </svg>
+        </span>
+        Smile Pro
+      </div>
+      <span class="footer-tagline">Улыбка — ваш лучший актив.</span>
+      <span class="footer-copy">© 2024 Smile Pro. Все права защищены.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Заявка отправлена. AI-ассистент Smile Pro скоро свяжется с вами.</div>
+
+<script>
+  const CRM_WEBHOOK_URL = "http://localhost:3000/webhook/lead";
+
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('nav');
+  menuToggle.addEventListener('click', () => { nav.classList.toggle('active'); });
+  document.querySelectorAll('.nav a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => { nav.classList.remove('active'); });
+  });
+
+  function scrollToId(id) {
+    const el = document.querySelector(id);
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); scrollToId(a.getAttribute('href')); });
+  });
+
+  document.querySelectorAll('.service-select').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const service = btn.getAttribute('data-service');
+      const select = document.getElementById('service');
+      if (select) {
+        select.value = service;
+      }
+      scrollToId('#form');
+    });
+  });
+
+  const toast = document.getElementById('toast');
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); }, 4000);
+  }
+
+  async function sendLeadToCRM(leadData) {
+    const response = await fetch(CRM_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(leadData)
+    });
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
+    }
+    return response;
+  }
+
+  const form = document.getElementById('leadForm');
+  const fields = {
+    name: document.getElementById('name'),
+    phone: document.getElementById('phone'),
+    email: document.getElementById('email'),
+    service: document.getElementById('service'),
+    preferredTime: document.getElementById('preferredTime'),
+    comment: document.getElementById('comment')
+  };
+
+  function validate() {
+    let valid = true;
+    const rules = [
+      { el: fields.name, test: v => v.trim().length > 0 },
+      { el: fields.phone, test: v => /\+?\d[\d\s\-\(\)]{6,}/.test(v.trim()) },
+      { el: fields.service, test: v => !!v },
+      { el: fields.preferredTime, test: v => v.trim().length > 0 }
+    ];
+    rules.forEach(rule => {
+      const group = rule.el.closest('.form-group');
+      const ok = rule.test(rule.el.value);
+      group.classList.toggle('invalid', !ok);
+      if (!ok) valid = false;
+    });
+    const emailGroup = fields.email.closest('.form-group');
+    const emailVal = fields.email.value.trim();
+    const emailOk = emailVal === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+    emailGroup.classList.toggle('invalid', !emailOk);
+    if (!emailOk) valid = false;
+    return valid;
+  }
+
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitBtnOriginalText = submitBtn.textContent;
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validate()) return;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляем заявку…';
+    const leadData = {
+      name: fields.name.value.trim(),
+      phone: fields.phone.value.trim(),
+      email: fields.email.value.trim(),
+      service: fields.service.value,
+      preferredTime: fields.preferredTime.value.trim(),
+      comment: fields.comment.value.trim(),
+      source: 'Лендинг Smile Pro',
+      createdAt: new Date().toISOString(),
+      pipeline: 'Продажи стоматологии',
+      status: 'Новая заявка'
+    };
+    try {
+      await sendLeadToCRM(leadData);
+      showToast('Заявка отправлена. AI-ассистент Smile Pro скоро свяжется с вами.');
+      form.reset();
+      document.querySelectorAll('.form-group').forEach(g => g.classList.remove('invalid'));
+    } catch (err) {
+      console.error(err);
+      showToast('Не удалось отправить заявку. Проверьте данные или попробуйте позже.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitBtnOriginalText;
+    }
+  });
+
+  document.querySelectorAll('.form-group input, .form-group select, .form-group textarea').forEach(input => {
+    input.addEventListener('input', () => { input.closest('.form-group').classList.remove('invalid'); });
+  });
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
